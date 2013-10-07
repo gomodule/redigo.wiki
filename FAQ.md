@@ -1,8 +1,33 @@
+#### How do I call a command with a variable number of arguments?
+
+The args parameter to the connection
+[Send](http://godoc.org/github.com/garyburd/redigo/redis#Conn.Send)
+and [Do](http://godoc.org/github.com/garyburd/redigo/redis#Conn.Do)
+methods is variadic. Use the
+[... notation](http://golang.org/ref/spec#Passing_arguments_to_..._parameters)
+to pass a slice to a variadic argument.
+
+```go
+// Set multiple HASH fields using values in map fvs.
+var args []interface{"key"}
+for f, v := range fvs {
+    args = append(args, f, v)
+}
+_, err := conn.Do("HMSET", args...)
+```
+
+If you have a slice that's not of type []interface{}, then
+[copy the values to a []interface{}](http://golang.org/doc/faq#convert_slice_of_interface)
+before calling the Send or Do method.
+
+Redigo's [Args type](http://godoc.org/github.com/garyburd/redigo/redis#Args)
+can be used to construct variable length argument lists.
+
 #### How do I call a command with a space in the name?
 
 Some Redis command names contain a space. Use the full name with the space as
 the first argument to the connection Send and Do methods:
 
 ```go
-    _, err := conn.Do("CONFIG SET", "loglevel", "warning")
+_, err := conn.Do("CONFIG SET", "loglevel", "warning")
 ```
