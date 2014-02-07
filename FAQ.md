@@ -35,3 +35,9 @@ the first argument to the connection Send and Do methods:
 ```go
 _, err := conn.Do("CONFIG SET", "loglevel", "warning")
 ```
+
+#### Does Redigo provide a way to serialize structs to Redis?
+
+No. The application can easily serialize structs using encoding/gob, encoding/json or other packages. 
+
+The Args AddFlat method and the ScanStruct function are provided to simplify code for building command argument lists and parsing command responses. These functions are not intended to be used as a tool for serializing structs to Redis. 
