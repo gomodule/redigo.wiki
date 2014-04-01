@@ -41,3 +41,7 @@ _, err := conn.Do("CONFIG SET", "loglevel", "warning")
 No. The application can easily serialize structs using encoding/gob, encoding/json or other packages. 
 
 The Args AddFlat method and the ScanStruct function are provided to simplify code for building command argument lists and parsing command responses. These functions are not intended to be used as a tool for serializing structs to Redis. 
+
+#### Does the Redigo pool support blocking get and other advanced features in Vitess pools?
+
+No, but the application can use [Vitess pools](http://godoc.org/github.com/youtube/vitess/go/pools) with Redigo. See [Vitess-Example](Vitess-Example) for a brief example of how to use a Vitess pool with Redigo.
