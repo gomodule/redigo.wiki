@@ -12,8 +12,8 @@ methods is variadic. Use the
 to pass a slice to a variadic argument.
 
 ```go
-// Set multiple HASH fields using values in map fvs.
-var args []interface{}
+// Set fields in HASH "myhash" using values from map fvs.
+var args []interface{}{"myhash"}
 for f, v := range fvs {
     args = append(args, f, v)
 }
