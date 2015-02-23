@@ -1,1 +1,2 @@
-Welcome to the redigo wiki!
+- [[Frequently Asked Questions|FAQ]]
+- [[Vitess Example|Vitess-Example]]
