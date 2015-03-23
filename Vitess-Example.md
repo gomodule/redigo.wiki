@@ -8,6 +8,7 @@ This example shows how to use [Vitess pools](http://godoc.org/github.com/youtube
 
         "github.com/garyburd/redigo/redis"
         "github.com/youtube/vitess/go/pools"
+        "golang.org/x/net/context"
     )
 
     // ResourceConn adapts a Redigo connection to a Vitess Resource.
@@ -25,7 +26,8 @@ This example shows how to use [Vitess pools](http://godoc.org/github.com/youtube
             return ResourceConn{c}, err
         }, 1, 2, time.Minute)
         defer p.Close()
-        r, err := p.Get()
+        ctx := context.TODO()
+        r, err := p.Get(ctx)
         if err != nil {
             log.Fatal(err)
         }
