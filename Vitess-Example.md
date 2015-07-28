@@ -1,41 +1,43 @@
 This example shows how to use [Vitess pools](http://godoc.org/github.com/youtube/vitess/go/pools) with Redigo.
 
-    package main
+```go
+package main
 
-    import (
-        "log"
-        "time"
+import (
+    "log"
+    "time"
 
-        "github.com/garyburd/redigo/redis"
-        "github.com/youtube/vitess/go/pools"
-        "golang.org/x/net/context"
-    )
+    "github.com/garyburd/redigo/redis"
+    "github.com/youtube/vitess/go/pools"
+    "golang.org/x/net/context"
+)
 
-    // ResourceConn adapts a Redigo connection to a Vitess Resource.
-    type ResourceConn struct {
-        redis.Conn
+// ResourceConn adapts a Redigo connection to a Vitess Resource.
+type ResourceConn struct {
+    redis.Conn
+}
+
+func (r ResourceConn) Close() {
+    r.Conn.Close()
+}
+
+func main() {
+    p := pools.NewResourcePool(func() (pools.Resource, error) {
+        c, err := redis.Dial("tcp", ":6379")
+        return ResourceConn{c}, err
+    }, 1, 2, time.Minute)
+    defer p.Close()
+    ctx := context.TODO()
+    r, err := p.Get(ctx)
+    if err != nil {
+        log.Fatal(err)
     }
-
-    func (r ResourceConn) Close() {
-        r.Conn.Close()
+    defer p.Put(r)
+    c := r.(ResourceConn)
+    n, err := c.Do("INFO")
+    if err != nil {
+        log.Fatal(err)
     }
-
-    func main() {
-        p := pools.NewResourcePool(func() (pools.Resource, error) {
-            c, err := redis.Dial("tcp", ":6379")
-            return ResourceConn{c}, err
-        }, 1, 2, time.Minute)
-        defer p.Close()
-        ctx := context.TODO()
-        r, err := p.Get(ctx)
-        if err != nil {
-            log.Fatal(err)
-        }
-        defer p.Put(r)
-        c := r.(ResourceConn)
-        n, err := c.Do("INFO")
-        if err != nil {
-            log.Fatal(err)
-        }
-        log.Printf("info=%s", n)
-    }
+    log.Printf("info=%s", n)
+}
+```
