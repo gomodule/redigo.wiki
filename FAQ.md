@@ -29,8 +29,7 @@ can be used to construct variable length argument lists.
 
 #### How do I call a command with a space in the name?
 
-Some Redis command names contain a space. Use the full name with the space as
-the first argument to the connection Send and Do methods:
+Some Redis command names contain a space. Split the name on space. Pass the first part as the command name and the remaining parts as arguments:
 
 ```go
 _, err := conn.Do("CONFIG", "SET", "loglevel", "warning")
