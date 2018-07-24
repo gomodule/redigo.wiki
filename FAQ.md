@@ -13,7 +13,7 @@ to pass a slice to a variadic argument.
 
 ```go
 // Set fields in HASH "myhash" using values from map fvs.
-var args []interface{}{"myhash"}
+var args = []interface{}{"myhash"}
 for f, v := range fvs {
     args = append(args, f, v)
 }
