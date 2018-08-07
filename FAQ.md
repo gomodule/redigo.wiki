@@ -1,6 +1,6 @@
 #### Is Redigo thread-safe?
 
-See http://godoc.org/github.com/garyburd/redigo/redis#hdr-Concurrency.
+See https://godoc.org/github.com/gomodule/redigo/redis#hdr-Concurrency.
 
 #### How do I call a command with a variable number of arguments?
 
