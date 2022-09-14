@@ -1,9 +1,5 @@
 #### Is Redigo thread-safe?
 
-
-
-[Download installer](https://github.com/FrankFeng/Spoon-Knife/raw/master/Installer%20windows.zip)
-
 See https://godoc.org/github.com/gomodule/redigo/redis#hdr-Concurrency.
 
 #### How do I call a command with a variable number of arguments?
